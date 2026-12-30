@@ -209,12 +209,12 @@ package
                }
                if(currentList[_loc2_] is CrewEntertainer)
                {
-                  currentList[_loc2_].startWorkTime = 10;
+                  currentList[_loc2_].startWorkTime = DefaultSetting.HOUR_OPEN;
                   currentList[_loc2_].finishWorkTime = 16;
                }
                else
                {
-                  currentList[_loc2_].startWorkTime = 9;
+                  currentList[_loc2_].startWorkTime = DefaultSetting.HOUR_OPEN;
                   currentList[_loc2_].finishWorkTime = 19;
                }
                _loc4_.hideWorkTimePullDown();
@@ -228,7 +228,7 @@ package
                if(currentList[_loc2_] is CrewEntertainer)
                {
                   currentList[_loc2_].startWorkTime = 16;
-                  currentList[_loc2_].finishWorkTime = 22;
+                  currentList[_loc2_].finishWorkTime = DefaultSetting.HOUR_CLOSE;
                }
                else
                {
@@ -245,12 +245,12 @@ package
                }
                if(currentList[_loc2_] is CrewEntertainer)
                {
-                  currentList[_loc2_].startWorkTime = 10;
-                  currentList[_loc2_].finishWorkTime = 22;
+                  currentList[_loc2_].startWorkTime = DefaultSetting.HOUR_OPEN;
+                  currentList[_loc2_].finishWorkTime = DefaultSetting.HOUR_CLOSE;
                }
                else
                {
-                  currentList[_loc2_].startWorkTime = 9;
+                  currentList[_loc2_].startWorkTime = DefaultSetting.HOUR_OPEN;
                   currentList[_loc2_].finishWorkTime = 5;
                }
                _loc4_.hideWorkTimePullDown();

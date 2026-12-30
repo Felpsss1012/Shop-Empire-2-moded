@@ -67,7 +67,7 @@ package Instance
          lastFrame = 0;
          lastLabel = "";
          _workArea = -1;
-         _startWorkTime = 9;
+         _startWorkTime = DefaultSetting.HOUR_OPEN;
          _finishWorkTime = 19;
          _inHome = false;
          _arrival = false;

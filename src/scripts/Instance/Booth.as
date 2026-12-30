@@ -450,7 +450,7 @@ package Instance
                      boothBroken += _loc3_;
                   }
                }
-               if(_loc2_.gameHour >= 22 || _loc2_.gameHour < 9)
+               if(_loc2_.gameHour >= DefaultSetting.HOUR_CLOSE || _loc2_.gameHour < DefaultSetting.HOUR_OPEN)
                {
                   if(_boothOpen)
                   {
@@ -463,7 +463,7 @@ package Instance
                }
                else if(!_boothOpen)
                {
-                  if(_loc2_.gameHour >= 10 || Calculate.chance(_loc2_.gameMinute / 60 * 100))
+                  if(_loc2_.gameHour >= DefaultSetting.HOUR_OPEN + 1 || Calculate.chance(_loc2_.gameMinute / 60 * 100))
                   {
                      _boothOpen = true;
                      body.gotoAndStop("Open");

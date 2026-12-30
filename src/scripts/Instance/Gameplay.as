@@ -281,7 +281,7 @@ package Instance
       {
          super();
          _gameSpeed = 1;
-         _gameHour = 9;
+         _gameHour = DefaultSetting.HOUR_OPEN;
          _gameMinute = 0;
          _gameHeight = 1584;
          _buildSymbol = null;
@@ -1078,9 +1078,9 @@ package Instance
          var _loc2_:* = undefined;
          var _loc3_:* = undefined;
          ctr += _gameSpeed;
-         if(ctr >= 9)
+         if(ctr >= DefaultSetting.FRAMES_PER_GAME_MINUTE)
          {
-            ctr -= 9;
+            ctr -= DefaultSetting.FRAMES_PER_GAME_MINUTE;
             var _loc5_:int = int(_gameMinute + 1);
             _gameMinute = _loc5_;
             if(_gameMinute >= 60)
@@ -1094,33 +1094,7 @@ package Instance
                _gameMinute = 0;
             }
             loadMaxVisitor();
-            _loc2_ = 0;
-            _loc3_ = 0;
-            if(_gameHour >= 10 && _gameHour < 12)
-            {
-               _loc2_ = 1;
-               _loc3_ = 1;
-            }
-            else if(_gameHour >= 12 && _gameHour < 15)
-            {
-               _loc2_ = 3;
-               _loc3_ = 2;
-            }
-            else if(_gameHour >= 15 && _gameHour < 18)
-            {
-               _loc2_ = 2;
-               _loc3_ = 3;
-            }
-            else if(_gameHour >= 18 && _gameHour < 21)
-            {
-               _loc2_ = 4;
-               _loc3_ = 2;
-            }
-            _chanceVisitorAppear = _popularity * ((_loc2_ + (Math.random() * (_loc3_ * 2) - _loc3_)) / 2) * 0.75;
-            if(_chanceVisitorAppear < 5 && _gameHour >= 10 && _gameHour < 21)
-            {
-               _chanceVisitorAppear = 5;
-            }
+            _chanceVisitorAppear = _popularity * DefaultSetting.VISITOR_WEIGHT_BY_HOUR[_gameHour] * DefaultSetting.VISITOR_CHANCE_FACTOR;
             if(_hall != null && Boolean(_hall.boothOpen))
             {
                _chanceVisitorAppear *= 1.2;
@@ -1135,7 +1109,7 @@ package Instance
                popularity += _nextDayPopularity;
                _nextDayPopularity = 0;
             }
-            if(_gameHour == 22 && _gameMinute == 0)
+            if(_gameHour == DefaultSetting.HOUR_CLOSE && _gameMinute == 0)
             {
                _yourMallIsSafe = true;
             }
@@ -1214,43 +1188,43 @@ package Instance
          var _loc4_:* = false;
          if(param1 == VisitorAlnord)
          {
-            _loc4_ = popularity >= 45 && (_totalBanditCaptured >= 25 && _totalVillainCaptured >= 10 || _totalBanditCaptured + _totalVillainCaptured >= 100) && freeParkingLotIsAvailable() && checkUpgradeByName("Red Carpet") && theRoot.numberCountryData() >= 4 && (_gameHour >= 10 && _gameHour < 20);
+            _loc4_ = popularity >= 45 && (_totalBanditCaptured >= 25 && _totalVillainCaptured >= 10 || _totalBanditCaptured + _totalVillainCaptured >= 100) && freeParkingLotIsAvailable() && checkUpgradeByName("Red Carpet") && theRoot.numberCountryData() >= 4 && (_gameHour >= DefaultSetting.HOUR_OPEN && _gameHour < DefaultSetting.HOUR_CLOSE);
          }
          if(param1 == VisitorChuckNourish)
          {
-            _loc4_ = popularity >= 40 && _totalBanditCaptured + totalVillainCaptured >= 15 && _securityList.length >= 5 && (_gameHour >= 11 && _gameHour < 19);
+            _loc4_ = popularity >= 40 && _totalBanditCaptured + totalVillainCaptured >= 15 && _securityList.length >= 5 && (_gameHour >= DefaultSetting.HOUR_OPEN && _gameHour < DefaultSetting.HOUR_CLOSE);
          }
          if(param1 == VisitorDustbinBiebir)
          {
-            _loc4_ = popularity >= 30 && haveAnyBuildOf([BoothBabyShop,BoothSalon,BoothCandy]) && (_gameHour >= 12 && _gameHour < 19);
+            _loc4_ = popularity >= 30 && haveAnyBuildOf([BoothBabyShop,BoothSalon,BoothCandy]) && (_gameHour >= DefaultSetting.HOUR_OPEN && _gameHour < DefaultSetting.HOUR_CLOSE);
          }
          if(param1 == VisitorKateCentertown)
          {
-            _loc4_ = popularity >= 30 && freeParkingLotIsAvailable() && getJanitorTotalLevel() >= 10 && _restroomList.length >= 5 && (_gameHour >= 12 && _gameHour < 19);
+            _loc4_ = popularity >= 30 && freeParkingLotIsAvailable() && getJanitorTotalLevel() >= 10 && _restroomList.length >= 5 && (_gameHour >= DefaultSetting.HOUR_OPEN && _gameHour < DefaultSetting.HOUR_CLOSE);
          }
          if(param1 == VisitorKatyBerry)
          {
-            _loc4_ = popularity >= 30 && haveAnyBuildOf([BoothSalon,BoothMusic,BoothDrugStore]) && (_gameHour >= 12 && _gameHour < 19);
+            _loc4_ = popularity >= 30 && haveAnyBuildOf([BoothSalon,BoothMusic,BoothDrugStore]) && (_gameHour >= DefaultSetting.HOUR_OPEN && _gameHour < DefaultSetting.HOUR_CLOSE);
          }
          if(param1 == VisitorKezya)
          {
-            _loc4_ = popularity >= 30 && numberKindOfBooth() >= 5 && haveAnyBuildOf([BoothMusic]) && haveAnyBuildOf([BoothLiquor]) && (_gameHour >= 12 && _gameHour < 19);
+            _loc4_ = popularity >= 30 && numberKindOfBooth() >= 5 && haveAnyBuildOf([BoothMusic]) && haveAnyBuildOf([BoothLiquor]) && (_gameHour >= DefaultSetting.HOUR_OPEN && _gameHour < DefaultSetting.HOUR_CLOSE);
          }
          if(param1 == VisitorLadyGogo)
          {
-            _loc4_ = popularity >= 20 && haveAnyBuildOf([BoothArcade]) && haveAnyBuildOf([BoothTattoo,BoothSushi,BoothCandy]) && _boothList.length >= 5 && freeParkingLotIsAvailable() && (_gameHour >= 12 && _gameHour < 19);
+            _loc4_ = popularity >= 20 && haveAnyBuildOf([BoothArcade]) && haveAnyBuildOf([BoothTattoo,BoothSushi,BoothCandy]) && _boothList.length >= 5 && freeParkingLotIsAvailable() && (_gameHour >= DefaultSetting.HOUR_OPEN && _gameHour < DefaultSetting.HOUR_CLOSE);
          }
          if(param1 == VisitorMeleeCyrus)
          {
-            _loc4_ = popularity >= 35 && haveAnyBuildOf([BoothJewelry]) && haveAnyBuildOf([BoothBoutique]) && _boothList.length >= 5 && (_gameHour >= 12 && _gameHour < 20);
+            _loc4_ = popularity >= 35 && haveAnyBuildOf([BoothJewelry]) && haveAnyBuildOf([BoothBoutique]) && _boothList.length >= 5 && (_gameHour >= DefaultSetting.HOUR_OPEN && _gameHour < DefaultSetting.HOUR_CLOSE);
          }
          if(param1 == VisitorMrPeanut)
          {
-            _loc4_ = freeParkingLotIsAvailable() && numberKindOfBooth() >= 8 && theRoot.numberCountryData() >= 2 && (_gameHour >= 10 && _gameHour < 21);
+            _loc4_ = freeParkingLotIsAvailable() && numberKindOfBooth() >= 8 && theRoot.numberCountryData() >= 2 && (_gameHour >= DefaultSetting.HOUR_OPEN && _gameHour < DefaultSetting.HOUR_CLOSE);
          }
          if(param1 == VisitorSteveWork)
          {
-            _loc4_ = popularity >= 25 && haveAnyBuildOf([BoothGadget]) && haveAnyBuildOf([BoothCinema]) && (_gameHour >= 14 && _gameHour < 20);
+            _loc4_ = popularity >= 25 && haveAnyBuildOf([BoothGadget]) && haveAnyBuildOf([BoothCinema]) && (_gameHour >= DefaultSetting.HOUR_OPEN && _gameHour < DefaultSetting.HOUR_CLOSE);
          }
          return _loc3_ && _loc4_;
       }
@@ -1451,7 +1425,7 @@ package Instance
       {
          var _loc1_:* = undefined;
          var _loc2_:* = undefined;
-         if(_gameHour >= 22 || _gameHour < 5 && (_gameHour < 4 || _gameMinute < 30))
+         if(_gameHour >= DefaultSetting.HOUR_CLOSE || _gameHour < 5 && (_gameHour < 4 || _gameMinute < 30))
          {
             if(banditDelay-- <= 0 && !_alarmTrigger)
             {
@@ -2854,7 +2828,7 @@ package Instance
             }
          }
          _containerBooth.addChild(_loc2_);
-         _loc2_.boothOpen = gameHour >= 9 && gameHour < 22;
+         _loc2_.boothOpen = gameHour >= DefaultSetting.HOUR_OPEN && gameHour < DefaultSetting.HOUR_CLOSE;
          if(_loc2_ is FacilityATM)
          {
             _atmList.push(_loc2_);
@@ -4669,7 +4643,7 @@ package Instance
       internal function checkArrestedOneNight(param1:ShopGameEvent) : void
       {
          var _loc2_:* = undefined;
-         if(gameHour == 9 && gameMinute == 0)
+         if(gameHour == DefaultSetting.HOUR_OPEN && gameMinute == 0)
          {
             _banditCaptured = 0;
             _loc2_ = _main;
@@ -5029,7 +5003,7 @@ package Instance
       public function yourMallIsSafeToday() : Boolean
       {
          var _loc1_:* = undefined;
-         return _gameHour == 9 && _gameMinute == 0 && _yourMallIsSafe;
+         return _gameHour == DefaultSetting.HOUR_OPEN && _gameMinute == 0 && _yourMallIsSafe;
       }
       
       public function set missionVar(param1:Number) : void
@@ -5141,6 +5115,29 @@ package Instance
             }
          }
       }
+
+      // 9.2 Demanda: calculate demand score for a booth given a visitor
+      // Returns base score (1.0 = uniform behavior). Overrideable for future factors.
+      public static function calculateDemand(booth:Booth, visitor:Visitor):Number
+      {
+         var score:Number = DefaultSetting.DEMAND_BASE;
+         
+         // Placeholder for future factors:
+         // - Competition penalty: nearby booths of same type
+         // - Floor penalty: higher floors less accessible
+         // - Distance factor: farther booths less attractive
+         // - Time of day: peak hours boost demand
+         // - Consumer profile (9.1): match booth type to visitor preferences
+         // - Station/season: seasonal preferences
+         // - Booth popularity/history: revenue, visitorVisit from _lastBoothReport
+         
+         // Fallback: if score <= 0, return small positive to avoid zero-weight
+         if (score <= 0)
+         {
+            score = 0.01;
+         }
+         return score;
+      }
+
    }
 }
-

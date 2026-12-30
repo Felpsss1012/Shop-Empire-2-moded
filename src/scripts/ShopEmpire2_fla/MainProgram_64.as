@@ -306,7 +306,7 @@ package ShopEmpire2_fla
                   clearBanditOn(_loc5_);
                   clearTrashOn(_loc5_);
                }
-               if(param1 >= 22 || param1 < 10)
+               if(param1 >= DefaultSetting.HOUR_CLOSE || param1 < DefaultSetting.HOUR_OPEN)
                {
                   _loc5_.numberVisitor = 0;
                   _loc5_.numberVillain = 0;
@@ -315,7 +315,7 @@ package ShopEmpire2_fla
                {
                   countVisitorUpdate(param1,param2,_loc5_);
                }
-               if(param1 >= 22 || param1 < 5)
+               if(param1 >= DefaultSetting.HOUR_CLOSE || param1 < 5)
                {
                   countBanditUpdate(param1,param2,_loc5_);
                }
@@ -417,7 +417,7 @@ package ShopEmpire2_fla
          var _loc6_:* = 0;
          while(_loc6_ < _loc5_.length)
          {
-            _loc5_[_loc6_].boothOpen = param3.gameHour >= 10 && param3.gameHour < 22;
+            _loc5_[_loc6_].boothOpen = param3.gameHour >= DefaultSetting.HOUR_OPEN && param3.gameHour < DefaultSetting.HOUR_CLOSE;
             _loc6_++;
          }
       }
@@ -1612,7 +1612,7 @@ package ShopEmpire2_fla
                _loc6_.boothName = _loc4_.boothName;
                _loc6_.boothLevel = _loc4_.boothLevel;
                _loc6_.boothBroken = _loc4_.broken;
-               _loc6_.boothOpen = countryData[_loc2_].gameplay.gameHour >= 9 && countryData[_loc2_].gameplay.gameHour < 22;
+               _loc6_.boothOpen = countryData[_loc2_].gameplay.gameHour >= DefaultSetting.HOUR_OPEN && countryData[_loc2_].gameplay.gameHour < DefaultSetting.HOUR_CLOSE;
                _loc6_.name = _loc4_.idName;
                _loc6_.revenue = _loc4_.revenue;
                _loc6_.visitorVisit = _loc4_.visitorVisit;
@@ -2628,4 +2628,3 @@ package ShopEmpire2_fla
       }
    }
 }
-

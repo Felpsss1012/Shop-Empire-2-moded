@@ -119,7 +119,7 @@ package Instance
          var _loc3_:* = _loc1_.maxVisitor;
          if(_loc1_.getNumberVisitor() < Math.min(_loc1_.maxVisitor * 1.5,_loc1_.MAX_VISITOR))
          {
-            if(_loc1_.gameHour >= 10 && _loc1_.gameHour < 21)
+            if(_loc1_.gameHour >= DefaultSetting.HOUR_OPEN && _loc1_.gameHour < DefaultSetting.HOUR_CLOSE)
             {
                _loc2_.passanger = Math.max(_loc2_.carriage * Math.round(Math.random() * ((6 - Math.abs(15 - _loc1_.gameHour)) * 0.6)),3);
             }

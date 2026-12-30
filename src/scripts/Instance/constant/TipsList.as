@@ -22,11 +22,11 @@ package Instance.constant
       },{
          "tipsCode":"employeeSchedule",
          "header":"Set Your Staff Work Time",
-         "info":"Click on your staff to set your staff work time. When set in day they will work during 9am to 7pm and night they will work during 7pm to 5 am. Entertainer has different worktime."
+         "info":"Click on your staff to set your staff work time. When set in day they will work during 8am to 7pm and night they will work during 7pm to 5 am. Entertainer has different worktime."
       },{
          "tipsCode":"entertainer",
          "header":"Entertainer",
-         "info":"Hire entertainer to raise your visitors mood. Their work time is 10am to 4pm during day and 4 pm to 10pm during night."
+         "info":"Hire entertainer to raise your visitors mood. Their work time is 8am to 4pm during day and 4 pm to 10pm during night."
       },{
          "tipsCode":"shiftKey",
          "header":"SHIFT Key",

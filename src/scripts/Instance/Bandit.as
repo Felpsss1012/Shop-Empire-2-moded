@@ -400,7 +400,7 @@ package Instance
          if(!(_insideBooth || _rideElevator || _rideEscalator))
          {
             _loc1_ = _world;
-            if((_loc1_.gameHour >= 5 || _loc1_.gameHour >= 4 && _loc1_.gameMinute >= 30) && _loc1_.gameHour < 22)
+            if((_loc1_.gameHour >= 5 || _loc1_.gameHour >= 4 && _loc1_.gameMinute >= 30) && _loc1_.gameHour < DefaultSetting.HOUR_CLOSE)
             {
                if(_currentDestination != null)
                {

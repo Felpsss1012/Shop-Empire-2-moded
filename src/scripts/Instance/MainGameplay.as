@@ -157,7 +157,7 @@ package Instance
          var _loc1_:* = root;
          theRoot = _loc1_.mainProgram;
          TweenLite.from(this,0.8,{"tint":16777215});
-         gameHour = 9;
+         gameHour = DefaultSetting.HOUR_OPEN;
          gameMinute = 0;
          gameCounter = 0;
          var _loc2_:* = new Gameplay();
@@ -1095,7 +1095,7 @@ package Instance
          var _loc1_:* = undefined;
          if(theRoot.bgm == null)
          {
-            if(gameplay.gameHour >= 9 && gameplay.gameHour < 22)
+            if(gameplay.gameHour >= DefaultSetting.HOUR_OPEN && gameplay.gameHour < DefaultSetting.HOUR_CLOSE)
             {
                _loc1_ = BGMList.getMusicAt(_country,true);
                if(_loc1_ != null)
@@ -1113,7 +1113,7 @@ package Instance
                theRoot.bgmChannel.addEventListener(Event.SOUND_COMPLETE,bgmCompleteCheck);
             }
          }
-         else if(gameplay.gameHour == 22 && gameplay.gameMinute == 0)
+         else if(gameplay.gameHour == DefaultSetting.HOUR_CLOSE && gameplay.gameMinute == 0)
          {
             TweenLite.to(theRoot,1,{
                "bgmEnvirontment":0,
@@ -1122,7 +1122,7 @@ package Instance
                "onCompleteParams":[BGMNight]
             });
          }
-         else if(gameplay.gameHour == 9 && gameplay.gameMinute == 0)
+         else if(gameplay.gameHour == DefaultSetting.HOUR_OPEN && gameplay.gameMinute == 0)
          {
             TweenLite.to(theRoot,1,{
                "bgmEnvirontment":0,
@@ -1233,7 +1233,7 @@ package Instance
             }
             gameplay.resetDay();
          }
-         if(gameplay.gameHour == 9 && gameplay.gameMinute == 0)
+         if(gameplay.gameHour == DefaultSetting.HOUR_OPEN && gameplay.gameMinute == 0)
          {
             theRoot.saveGame(-1);
          }
@@ -2443,12 +2443,12 @@ package Instance
             {
                if(_loc3_ is CrewEntertainer)
                {
-                  _loc3_.startWorkTime = 10;
+                  _loc3_.startWorkTime = DefaultSetting.HOUR_OPEN;
                   _loc3_.finishWorkTime = 16;
                }
                else
                {
-                  _loc3_.startWorkTime = 9;
+                  _loc3_.startWorkTime = DefaultSetting.HOUR_OPEN;
                   _loc3_.finishWorkTime = 19;
                }
             }
@@ -2457,7 +2457,7 @@ package Instance
                if(_loc3_ is CrewEntertainer)
                {
                   _loc3_.startWorkTime = 16;
-                  _loc3_.finishWorkTime = 22;
+                  _loc3_.finishWorkTime = DefaultSetting.HOUR_CLOSE;
                }
                else
                {
@@ -2467,12 +2467,12 @@ package Instance
             }
             else if(_loc3_ is CrewEntertainer)
             {
-               _loc3_.startWorkTime = 10;
-               _loc3_.finishWorkTime = 22;
+               _loc3_.startWorkTime = DefaultSetting.HOUR_OPEN;
+               _loc3_.finishWorkTime = DefaultSetting.HOUR_CLOSE;
             }
             else
             {
-               _loc3_.startWorkTime = 9;
+               _loc3_.startWorkTime = DefaultSetting.HOUR_OPEN;
                _loc3_.finishWorkTime = 5;
             }
             if(skipConfirm)
@@ -2774,11 +2774,11 @@ package Instance
                buttonContainer.addChild(btnReverse);
                if(gameplay.hireSymbol is HireEntertainer)
                {
-                  if(gameplay.gameHour >= 10 && gameplay.gameHour < 16)
+                  if(gameplay.gameHour >= DefaultSetting.HOUR_OPEN && gameplay.gameHour < 16)
                   {
                      workTimeSetting.setWorkTime("Day");
                   }
-                  else if(gameplay.gameHour >= 16 && gameplay.gameHour < 22)
+                  else if(gameplay.gameHour >= 16 && gameplay.gameHour < DefaultSetting.HOUR_CLOSE)
                   {
                      workTimeSetting.setWorkTime("Night");
                   }
@@ -2787,7 +2787,7 @@ package Instance
                      workTimeSetting.setWorkTime("Day");
                   }
                }
-               else if(gameplay.gameHour >= 9 && gameplay.gameHour < 19)
+               else if(gameplay.gameHour >= DefaultSetting.HOUR_OPEN && gameplay.gameHour < 19)
                {
                   workTimeSetting.setWorkTime("Day");
                }

@@ -75,6 +75,8 @@ package Instance
       protected var _currentCash:Number;
       
       protected var _lowerCashTreshold:Number;
+
+       protected var _consumerProfile:int;  // 0=Familia, 1=Trabalhador, 2=Turista, 3=Luxo
       
       protected var _initialCash:Number;
       
@@ -167,6 +169,28 @@ package Instance
          _restRoomPercentage = 0;
          _currentCash = Math.floor(Math.random() * 80 + 20) * 10;
          _lowerCashTreshold = 10;
+
+          _consumerProfile = Math.floor(Math.random() * 4);  // 0=Familia, 1=Trabalhador, 2=Turista, 3=Luxo
+
+
+          // Apply consumer profile (9.1) - adjust budget, visit time and needs
+          // Profile 0 = Familia: budget 30-60, visit time 45 min, needs [0,2]
+          // Profile 1 = Trabalhador: budget 10-40, visit time 20 min, needs [1]
+          // Profile 2 = Turista: budget 40-100, visit time 60 min, needs [0,1,2]
+          // Profile 3 = Luxo: budget 80-200, visit time 35 min, needs [2]
+          var _prof:Object = FavoriteList.CONSUMER_PROFILE_LIST[_consumerProfile];
+          if (_prof) {
+             // Adjust budget within profile range
+             _currentCash = Math.floor(Math.random() * (_prof.BUDGET_MAX - _prof.BUDGET_MIN + 1)) + _prof.BUDGET_MIN;
+             // Adjust visit time
+             visitTime = _prof.VISIT_TIME;
+          } else {
+             // Fallback to original values
+             _currentCash = Math.floor(Math.random() * 80 + 20) * 10;
+             visitTime = 30;
+          }
+
+
          _transportProblem = 0;
          takeMoneySymbol = null;
          searchATMChance = 0;
@@ -207,6 +231,21 @@ package Instance
          while(_loc4_ < 10)
          {
             _loc9_ = FavoriteList.getRandomFavorite(this);
+
+
+             // Apply consumer profile preference (9.1) - bias toward profile-compatible favorites
+             if (this._consumerProfile >= 0 && this._consumerProfile < 4) {
+                var _prof:Object = FavoriteList.CONSUMER_PROFILE_LIST[this._consumerProfile];
+                if (_prof) {
+                   var _prefs:Array = _prof.PREFERENCES;
+                   // 30% chance to re-roll if favorite not in profile preferences
+                   if (_prefs && Calculate.chance(30) && _prefs.indexOf(_loc9_) == -1) {
+                      // Will re-roll on next iteration; set to null to skip this favorite
+                      _loc9_ = null;
+                   }
+                }
+             }
+
             if(_loc2_.boothAvailable.indexOf(_loc9_) >= 0)
             {
                _loc3_.push(_loc9_);
@@ -528,7 +567,11 @@ package Instance
          if(_world != null)
          {
             _loc1_ = _world;
-            _loc2_ = Math.floor((21 - _loc1_.gameHour) / 2);
+            _loc2_ = 0;
+         if(_loc1_.gameHour >= DefaultSetting.HOUR_OPEN && _loc1_.gameHour < DefaultSetting.HOUR_CLOSE)
+         {
+            _loc2_ = Math.max(Math.ceil((DefaultSetting.HOUR_CLOSE - _loc1_.gameHour) / 2),1);
+         }
             _loc3_ = 0;
             _loc4_ = 0;
             while(_loc4_ < _loc2_)
@@ -585,7 +628,7 @@ package Instance
             {
                _currentDestination.removeEventListener(BoothEvent.DESTROYED,destinationIsDestroyed);
             }
-            _loc2_ = Math.max(Math.min((22 - _loc1_.gameHour) / 12,1),0);
+            _loc2_ = Math.max(Math.min((DefaultSetting.HOUR_CLOSE - _loc1_.gameHour) / 12,1),0);
             _loc3_ = _currentCash > _lowerCashTreshold ? 100 : _currentCash / _lowerCashTreshold * 100;
             if(Calculate.chance(_loc3_) && !Calculate.chance(searchATMChance))
             {
@@ -1232,9 +1275,9 @@ package Instance
             _loc1_ = _world;
             if(!(_insideBooth || _rideElevator || _rideEscalator || restRoomUsed || reachDestination || _visiting))
             {
-               if(_loc1_.gameHour >= 21 || _loc1_.gameHour < 9)
+               if(_loc1_.gameHour >= DefaultSetting.HOUR_CLOSE - 1 || _loc1_.gameHour < DefaultSetting.HOUR_OPEN)
                {
-                  if(_loc1_.gameHour >= 22 || _loc1_.gameHour < 9 || Calculate.chance(_loc1_.gameMinute / 60 * 100))
+                  if(_loc1_.gameHour >= DefaultSetting.HOUR_CLOSE || _loc1_.gameHour < DefaultSetting.HOUR_OPEN || Calculate.chance(_loc1_.gameMinute / 60 * 100))
                   {
                      goHome = true;
                      visitorComment = ConversationList.getSingleConversation(this,ConversationList.getHomeConversationArray(this));
@@ -1959,7 +2002,7 @@ package Instance
                         {
                            mood += (Math.random() * 3 + 2) / 10;
                         }
-                        if(_loc1_.gameHour >= 10 && _loc1_.gameHour < 22)
+                        if(_loc1_.gameHour >= DefaultSetting.HOUR_OPEN && _loc1_.gameHour < DefaultSetting.HOUR_CLOSE)
                         {
                            if(_currentDestination != null)
                            {
@@ -2214,7 +2257,7 @@ package Instance
                         visitTime = 5;
                      }
                   }
-                  if(_loc1_.gameHour >= 21 || _loc1_.gameHour < 9)
+                  if(_loc1_.gameHour >= DefaultSetting.HOUR_CLOSE - 1 || _loc1_.gameHour < DefaultSetting.HOUR_OPEN)
                   {
                      visitTime = 0;
                   }
@@ -3684,4 +3727,3 @@ package Instance
       }
    }
 }
-

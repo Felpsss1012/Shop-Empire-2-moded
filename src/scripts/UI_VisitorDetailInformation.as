@@ -179,6 +179,17 @@ package
                   detailBoxList[_loc2_].statificationMeter.gotoAndStop(currentList[_loc2_].statification + 1);
                }
                visitorCommentList[_loc2_].text = currentList[_loc2_].visitorComment.replace(/&sp/g," ");
+
+
+             // Display consumer profile (9.1)
+            // Map profile index to name: 0=Família, 1=Trabalhador, 2=Turista, 3=Luxo
+            var _profName:String = "Desconhecido";
+            if (currentList[_loc2_]._consumerProfile >= 0 && currentList[_loc2_]._consumerProfile < 4) {
+                var _profNames:Array = ["Família", "Trabalhador", "Turista", "Luxo"];
+                _profName = _profNames[currentList[_loc2_]._consumerProfile];
+            }
+            detailBoxList[_loc2_].profProfile.text = _profName;
+
             }
             _loc2_++;
          }
@@ -230,4 +241,3 @@ package
       }
    }
 }
-

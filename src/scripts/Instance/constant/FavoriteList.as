@@ -9,6 +9,22 @@ package Instance.constant
       public static const COUNTRY_LIST:* = [ShopText.MAP_INDIA,ShopText.MAP_RUSIA,ShopText.MAP_ARABIAN,ShopText.MAP_ITALY,ShopText.MAP_BRITAIN];
       
       public static const COUNTRY_FAVORITE_LIST:* = [[BoothBurger,BoothBurger,BoothBurger,BoothSupermarket,BoothSupermarket,BoothSupermarket,null,null,null,null],[BoothTattoo,BoothTattoo,BoothCandy,BoothCandy,BoothArcade,BoothArcade,BoothLiquor,null,null],[BoothLiquor,BoothLiquor,BoothSteak,BoothSteak,BoothSteak,BoothCinema,BoothCinema,BoothGadget,null],[BoothSport,BoothSport,BoothSushi,BoothSushi,BoothSteak,BoothLiquor,BoothMusic,BoothMusic,BoothMusic,null],[BoothMusic,BoothMusic,BoothBoutique,BoothBoutique,BoothBoutique,BoothToyStore,BoothToyStore,BoothSalon,BoothSalon,null]];
+
+      // --- Perfis de consumidor (9.1) ---
+      // Cada perfil define preferencias de loja, orcamento min/max, duracao da visita e necessidades.
+      // Os pesos controlam a probabilidade de um visitante ser desse perfil (60/40 entre os 4).
+      public static const CONSUMER_PROFILE_LIST:* = [
+         // Familia: prefere lojas de familia,orcamento medio,visita longa,precisa de banheiro/alimentacao
+         { PREFERENCES: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19], BUDGET_MIN: 30, BUDGET_MAX: 60, VISIT_TIME: 45, NEEDS: [0,2] }, // 0=banheiro, 1=fome, 2=diversao
+         // Trabalhador: prefere lojas rapidas,orcamento baixo/medio,visita curta,precisa de lanche
+         { PREFERENCES: [0,1,2,3,4,5,11,12,13], BUDGET_MIN: 10, BUDGET_MAX: 40, VISIT_TIME: 20, NEEDS: [1] },
+         // Turista: prefere lojas de souvenir/foto,orcamento medio/alto,visita longa,precisa de tudo um pouco
+         { PREFERENCES: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17], BUDGET_MIN: 40, BUDGET_MAX: 100, VISIT_TIME: 60, NEEDS: [0,1,2] },
+         // Luxo: prefere boutiques/joias,orcamento alto,visita media,busca status/exclusividade
+         { PREFERENCES: [6,7,8,15,16,17], BUDGET_MIN: 80, BUDGET_MAX: 200, VISIT_TIME: 35, NEEDS: [2] }
+      ];
+
+
       
       public static const VISITOR_TYPE_LIST:* = [VisitorAfro,VisitorAfroFemale,VisitorArabian,VisitorAsianFemale,VisitorAsianMale,VisitorAwam,VisitorBlondie,VisitorBrewok,VisitorCheerGirl,VisitorHiphop,VisitorIndiaFemale,VisitorIndiaMale,VisitorKutungan,VisitorNegroFemale,VisitorNegroMale,VisitorNerd,VisitorPunk,VisitorReggae,VisitorTeenGirl,VisitorWenart];
       
@@ -77,4 +93,3 @@ package Instance.constant
       }
    }
 }
-
