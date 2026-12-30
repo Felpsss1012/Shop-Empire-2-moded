@@ -54,6 +54,12 @@ package Instance.constant
       public static const DEMAND_AFFORD_PENALTY:Number = 0.5;   // multiplicador quando o visitante nao pode pagar
       public static const DEMAND_MIN_WEIGHT:Number = 0.35;        // piso do peso (ninguem e totalmente ignorado)
       public static const DEMAND_MAX_WEIGHT:Number = 2.0;         // teto do peso (ninguem domina)
+      
+      // 9.10 Economia: despesas fixas diarias (cobradas no fim do dia)
+      public static const ECONOMY_RENT_PER_LEVEL:Number = 6;         // aluguel diario por nivel de loja
+      public static const ECONOMY_ELECTRICITY_PER_BOOTH:Number = 3;  // energia diaria por loja
+      public static const ECONOMY_WATER_PER_BOOTH:Number = 2;        // agua/limpeza diaria por loja
+      public static const ECONOMY_MAINTENANCE_PER_LEVEL:Number = 2;  // manutencao diaria por nivel de loja
 
       public function DefaultSetting()
       {

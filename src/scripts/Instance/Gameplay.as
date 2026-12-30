@@ -235,6 +235,12 @@ package Instance
       
       internal var _lastMiscOutReport:Number;
       
+      // 9.10: despesas fixas do ultimo dia (runtime only, nao salvas)
+      internal var _lastRentExpense:Number = 0;
+      internal var _lastElectricityExpense:Number = 0;
+      internal var _lastWaterExpense:Number = 0;
+      internal var _lastMaintenanceExpense:Number = 0;
+      
       internal var _lastHallIsExist:Boolean;
       
       internal var _lastHallVisitorVisit:Number;
@@ -4226,6 +4232,20 @@ package Instance
          {
             _lastHallIsExist = false;
          }
+         var _loc4_:Number = getDailyRent();
+         var _loc5_:Number = getDailyElectricity();
+         var _loc6_:Number = getDailyWater();
+         var _loc7_:Number = getDailyMaintenance();
+         _lastRentExpense = _loc4_;
+         _lastElectricityExpense = _loc5_;
+         _lastWaterExpense = _loc6_;
+         _lastMaintenanceExpense = _loc7_;
+         var _loc8_:Number = _loc4_ + _loc5_ + _loc6_ + _loc7_;
+         if(_loc8_ > 0)
+         {
+            _profit = _profit - _loc8_;
+            addCash(-_loc8_);
+         }
          specialVisitorVisitToday = [];
          if(theRoot != null)
          {
@@ -5116,6 +5136,60 @@ package Instance
          }
       }
 
+      
+      // 9.10: despesas fixas diarias estimadas com o shopping atual
+      public function getDailyRent():Number
+      {
+         var _loc1_:* = 0;
+         var _loc2_:* = 0;
+         while(_loc1_ < _boothList.length)
+         {
+            _loc2_ = _loc2_ + DefaultSetting.ECONOMY_RENT_PER_LEVEL * _boothList[_loc1_].boothLevel;
+            _loc1_++;
+         }
+         return Math.round(_loc2_);
+      }
+      
+      public function getDailyElectricity():Number
+      {
+         var _loc1_:* = 0;
+         var _loc2_:* = 0;
+         while(_loc1_ < _boothList.length)
+         {
+            _loc2_ = _loc2_ + DefaultSetting.ECONOMY_ELECTRICITY_PER_BOOTH;
+            _loc1_++;
+         }
+         return Math.round(_loc2_);
+      }
+      
+      public function getDailyWater():Number
+      {
+         var _loc1_:* = 0;
+         var _loc2_:* = 0;
+         while(_loc1_ < _boothList.length)
+         {
+            _loc2_ = _loc2_ + DefaultSetting.ECONOMY_WATER_PER_BOOTH;
+            _loc1_++;
+         }
+         return Math.round(_loc2_);
+      }
+      
+      public function getDailyMaintenance():Number
+      {
+         var _loc1_:* = 0;
+         var _loc2_:* = 0;
+         while(_loc1_ < _boothList.length)
+         {
+            _loc2_ = _loc2_ + DefaultSetting.ECONOMY_MAINTENANCE_PER_LEVEL * _boothList[_loc1_].boothLevel;
+            _loc1_++;
+         }
+         return Math.round(_loc2_);
+      }
+      
+      public function getDailyFixedExpenses():Number
+      {
+         return getDailyRent() + getDailyElectricity() + getDailyWater() + getDailyMaintenance();
+      }
       // 9.2 Demanda: peso de atratividade da loja para o visitante (moderado).
       public static function calculateDemand(booth:Booth, visitor:Visitor):Number
       {

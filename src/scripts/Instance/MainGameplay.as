@@ -2308,6 +2308,17 @@ package Instance
             addSpaceForBudget();
             addBudgetList("Upgrade report",-1,-1,gameplay.upgradeReport);
          }
+         if(gameplay.boothList.length > 0)
+         {
+            addSpaceForBudget();
+            addBudgetList("Rent (per day)",-1,-1,gameplay.getDailyRent());
+            addSpaceForBudget();
+            addBudgetList("Electricity (per day)",-1,-1,gameplay.getDailyElectricity());
+            addSpaceForBudget();
+            addBudgetList("Water (per day)",-1,-1,gameplay.getDailyWater());
+            addSpaceForBudget();
+            addBudgetList("Maintenance (per day)",-1,-1,gameplay.getDailyMaintenance());
+         }
          addSpaceForBudget();
          addSpaceForBudget();
          addBudgetList("Hire new staff",-1,-1,gameplay.hireReport);
@@ -2642,6 +2653,17 @@ package Instance
          {
             addSpaceForBudget();
             addBudgetList("Upgrade report",-1,-1,gameplay.lastUpgradeReport);
+         }
+         if(gameplay.lastRentExpense > 0 || gameplay.lastElectricityExpense > 0 || gameplay.lastWaterExpense > 0 || gameplay.lastMaintenanceExpense > 0)
+         {
+            addSpaceForBudget();
+            addBudgetList("Rent",-1,-1,gameplay.lastRentExpense);
+            addSpaceForBudget();
+            addBudgetList("Electricity",-1,-1,gameplay.lastElectricityExpense);
+            addSpaceForBudget();
+            addBudgetList("Water",-1,-1,gameplay.lastWaterExpense);
+            addSpaceForBudget();
+            addBudgetList("Maintenance",-1,-1,gameplay.lastMaintenanceExpense);
          }
          addSpaceForBudget();
          addSpaceForBudget();
@@ -3939,4 +3961,3 @@ package Instance
       }
    }
 }
-
