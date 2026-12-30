@@ -1017,8 +1017,31 @@ package Instance
          }
          if(_loc4_.length > 0)
          {
-            _loc6_ = Math.floor(Math.random() * _loc4_.length);
-            _loc2_ = _loc4_[_loc6_];
+            // 9.2 etapa 2: sorteio ponderado pela demanda de cada loja (Gameplay.calculateDemand).
+            var _loc7_:* = 0;
+            var _loc8_:* = 0;
+            _loc5_ = 0;
+            while(_loc5_ < _loc4_.length)
+            {
+               _loc8_ = _loc8_ + Math.max(Gameplay.calculateDemand(Booth(_loc4_[_loc5_]),this),0.01);
+               _loc5_++;
+            }
+            _loc6_ = Math.random() * _loc8_;
+            _loc5_ = 0;
+            while(_loc5_ < _loc4_.length)
+            {
+               _loc7_ = _loc7_ + Math.max(Gameplay.calculateDemand(Booth(_loc4_[_loc5_]),this),0.01);
+               if(_loc6_ <= _loc7_)
+               {
+                  _loc2_ = _loc4_[_loc5_];
+                  break;
+               }
+               _loc5_++;
+            }
+            if(_loc2_ == null)
+            {
+               _loc2_ = _loc4_[_loc4_.length - 1];
+            }
          }
          return _loc2_;
       }

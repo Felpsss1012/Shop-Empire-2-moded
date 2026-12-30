@@ -110,24 +110,25 @@ package
             this.page = this.maxPage - 1;
          }
          currentList = [];
-         var _loc2_:* = 0;
-         while(_loc2_ < detailBoxList.length)
-         {
-            detailBoxList[_loc2_].removeEventListener(MouseEvent.CLICK,detailBoxOnClick);
-            _loc3_ = _loc2_ + this.page * detailBoxList.length;
-            if(_loc3_ < _loc1_.length)
-            {
-               detailBoxList[_loc2_].visible = true;
-               detailBoxList[_loc2_].addEventListener(MouseEvent.CLICK,detailBoxOnClick);
-            }
-            else
-            {
-               detailBoxList[_loc2_].visible = false;
-            }
-            visitorCommentList[_loc2_].visible = detailBoxList[_loc2_].visible;
-            currentList.push(_loc1_[_loc3_]);
-            _loc2_++;
-         }
+          var _loc2_:* = 0;
+          while(_loc2_ < detailBoxList.length)
+          {
+             detailBoxList[_loc2_].removeEventListener(MouseEvent.CLICK,detailBoxOnClick);
+             _loc3_ = _loc2_ + this.page * detailBoxList.length;
+             if(_loc3_ < _loc1_.length)
+             {
+                detailBoxList[_loc2_].visible = true;
+                detailBoxList[_loc2_].addEventListener(MouseEvent.CLICK,detailBoxOnClick);
+                currentList.push(_loc1_[_loc3_]);
+             }
+             else
+             {
+                detailBoxList[_loc2_].visible = false;
+                currentList.push(null);
+             }
+             visitorCommentList[_loc2_].visible = detailBoxList[_loc2_].visible;
+             _loc2_++;
+          }
          pageInfo.text = this.page + 1 + "/" + this.maxPage;
          nextPageButton.visible = this.maxPage > 1;
          prevPageButton.visible = this.maxPage > 1;
@@ -150,12 +151,12 @@ package
          var _loc2_:* = 0;
          while(_loc2_ < currentList.length)
          {
-            if(detailBoxList[_loc2_].cropContainer.getChildByName("CroppedImage") != null)
+            if (currentList[_loc2_] && detailBoxList[_loc2_].visible)
             {
-               detailBoxList[_loc2_].cropContainer.removeChild(detailBoxList[_loc2_].cropContainer.getChildByName("CroppedImage"));
-            }
-            if(detailBoxList[_loc2_].visible)
-            {
+               if(detailBoxList[_loc2_].cropContainer.getChildByName("CroppedImage") != null)
+               {
+                  detailBoxList[_loc2_].cropContainer.removeChild(detailBoxList[_loc2_].cropContainer.getChildByName("CroppedImage"));
+               }
                _loc3_ = Utility.crop(currentList[_loc2_],-45,-60,90,80);
                _loc3_.name = "CroppedImage";
                _loc4_ = currentList[_loc2_].localToGlobal(new Point(-1,0)).x;
@@ -179,17 +180,16 @@ package
                   detailBoxList[_loc2_].statificationMeter.gotoAndStop(currentList[_loc2_].statification + 1);
                }
                visitorCommentList[_loc2_].text = currentList[_loc2_].visitorComment.replace(/&sp/g," ");
-
-
-             // Display consumer profile (9.1)
-            // Map profile index to name: 0=Família, 1=Trabalhador, 2=Turista, 3=Luxo
-            var _profName:String = "Desconhecido";
-            if (currentList[_loc2_]._consumerProfile >= 0 && currentList[_loc2_]._consumerProfile < 4) {
-                var _profNames:Array = ["Família", "Trabalhador", "Turista", "Luxo"];
-                _profName = _profNames[currentList[_loc2_]._consumerProfile];
-            }
-            detailBoxList[_loc2_].profProfile.text = _profName;
-
+               
+               
+               // 9.1: perfil anexado ao nome (o box nao tem campo proprio para perfil)
+               var _profName:String = "";
+               if (currentList[_loc2_]._consumerProfile >= 0 && currentList[_loc2_]._consumerProfile < 4)
+               {
+                  var _profNames:Array = ["Família", "Trabalhador", "Turista", "Luxo"];
+                  _profName = " [" + _profNames[currentList[_loc2_]._consumerProfile] + "]";
+               }
+               detailBoxList[_loc2_].visitorName.text = currentList[_loc2_].visitorName + _profName;
             }
             _loc2_++;
          }

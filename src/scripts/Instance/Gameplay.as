@@ -5116,26 +5116,32 @@ package Instance
          }
       }
 
-      // 9.2 Demanda: calculate demand score for a booth given a visitor
-      // Returns base score (1.0 = uniform behavior). Overrideable for future factors.
+      // 9.2 Demanda: peso de atratividade da loja para o visitante (moderado).
       public static function calculateDemand(booth:Booth, visitor:Visitor):Number
       {
          var score:Number = DefaultSetting.DEMAND_BASE;
-         
-         // Placeholder for future factors:
-         // - Competition penalty: nearby booths of same type
-         // - Floor penalty: higher floors less accessible
-         // - Distance factor: farther booths less attractive
-         // - Time of day: peak hours boost demand
-         // - Consumer profile (9.1): match booth type to visitor preferences
-         // - Station/season: seasonal preferences
-         // - Booth popularity/history: revenue, visitorVisit from _lastBoothReport
-         
-         // Fallback: if score <= 0, return small positive to avoid zero-weight
-         if (score <= 0)
+         var _loc1_:* = 0;
+         var _loc2_:* = visitor.favoriteList;
+         var _loc3_:Class = null;
+         while(_loc1_ < _loc2_.length)
          {
-            score = 0.01;
+            _loc3_ = _loc2_[_loc1_] as Class;
+            if(_loc3_ != null && booth is _loc3_)
+            {
+               score = score + DefaultSetting.DEMAND_PROFILE_MATCH_BOOST;
+               break;
+            }
+            _loc1_++;
          }
+         if(visitor.currentCash < visitor.getPriceOf(booth))
+         {
+            score = score * DefaultSetting.DEMAND_AFFORD_PENALTY;
+         }
+         if(booth.visitorVisit > 0)
+         {
+            score = score * (1 + DefaultSetting.DEMAND_HISTORY_WEIGHT);
+         }
+         score = Math.max(DefaultSetting.DEMAND_MIN_WEIGHT,Math.min(DefaultSetting.DEMAND_MAX_WEIGHT,score));
          return score;
       }
 

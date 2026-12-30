@@ -1,3 +1,7 @@
 original/
 assets/
 build/
+.opencode/
+opencode.json
+AGENTS.md
+shopempire2.swf

@@ -51,6 +51,9 @@ package Instance.constant
       public static const DEMAND_PROFILE_MATCH_BOOST:Number = 0.30; // boost se loja bate com perfil do consumidor (9.1)
       public static const DEMAND_SEASONAL_BOOST:Number = 0.20;     // boost sazonal (estação/categoria)
       public static const DEMAND_HISTORY_WEIGHT:Number = 0.10;     // peso do histórico (revenue/visitorVisit de _lastBoothReport)
+      public static const DEMAND_AFFORD_PENALTY:Number = 0.5;   // multiplicador quando o visitante nao pode pagar
+      public static const DEMAND_MIN_WEIGHT:Number = 0.35;        // piso do peso (ninguem e totalmente ignorado)
+      public static const DEMAND_MAX_WEIGHT:Number = 2.0;         // teto do peso (ninguem domina)
 
       public function DefaultSetting()
       {
