@@ -2235,7 +2235,22 @@ package Instance
             _loc4_ += 2;
          }
          var _loc5_:* = _loc3_ / (_loc4_ + _loc3_);
-         return param2 * _loc5_;
+         // 9.10 et.5: concorrencia - mais lojas do mesmo tipo dividem a chance de compra
+         var _loc6_:* = _world;
+         var _loc7_:* = _loc6_.boothList;
+         var _loc8_:* = 0;
+         var _loc9_:* = 0;
+         var _loc11_:* = Utility.getClass(param1);
+         while(_loc9_ < _loc7_.length)
+         {
+            if(_loc7_[_loc9_] is _loc11_)
+            {
+               _loc8_++;
+            }
+            _loc9_++;
+         }
+         var _loc10_:* = Math.max(DefaultSetting.BUY_COMPETITION_FLOOR,1 - DefaultSetting.DEMAND_COMPETITION_PENALTY * (_loc8_ - 1));
+         return param2 * _loc5_ * _loc10_;
       }
       
       internal function getPriceOf(param1:MovieClip) : Number

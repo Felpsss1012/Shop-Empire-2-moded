@@ -54,6 +54,7 @@ package Instance.constant
       public static const DEMAND_AFFORD_PENALTY:Number = 0.5;   // multiplicador quando o visitante nao pode pagar
       public static const DEMAND_MIN_WEIGHT:Number = 0.35;        // piso do peso (ninguem e totalmente ignorado)
       public static const DEMAND_MAX_WEIGHT:Number = 2.0;         // teto do peso (ninguem domina)
+      public static const BUY_COMPETITION_FLOOR:Number = 0.5;   // piso do fator de concorrencia na chance de compra (9.10 et.5)
       
       // 9.10 Economia: despesas fixas diarias (cobradas no fim do dia)
       public static const ECONOMY_RENT_PER_LEVEL:Number = 6;         // aluguel diario por nivel de loja
