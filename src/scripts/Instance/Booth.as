@@ -53,6 +53,7 @@ package Instance
       protected var _visitorVisit:Number = 0;
       
       protected var _revenue:Number = 0;
+      protected var _priceModifier:Number = 1;  // 9.10 et.3: modificador de preco (1 = normal, salvo no save)
       
       protected var _upgradeAble:Boolean = true;
       
@@ -862,6 +863,16 @@ package Instance
          return _visitorVisit;
       }
       
+      public function get priceModifier() : Number
+      {
+         return _priceModifier;
+      }
+      
+      public function set priceModifier(param1:Number) : void
+      {
+         _priceModifier = param1;
+      }
+      
       public function set revenue(param1:Number) : void
       {
          _revenue = param1;
@@ -893,4 +904,3 @@ package Instance
       }
    }
 }
-

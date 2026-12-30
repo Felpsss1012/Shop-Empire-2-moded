@@ -55,6 +55,9 @@ package Instance.constant
       public static const DEMAND_MIN_WEIGHT:Number = 0.35;        // piso do peso (ninguem e totalmente ignorado)
       public static const DEMAND_MAX_WEIGHT:Number = 2.0;         // teto do peso (ninguem domina)
       public static const BUY_COMPETITION_FLOOR:Number = 0.5;   // piso do fator de concorrencia na chance de compra (9.10 et.5)
+      // 9.10 et.3: elasticidade de preco (priceModifier)
+      public static const PRICE_ELASTICITY_MIN:Number = 0.3;      // multiplicador maximo de queda na chance (preco caro)
+      public static const PRICE_ELASTICITY_MAX:Number = 1.3;      // multiplicador maximo de alta na chance (preco barato)
       
       // 9.10 Economia: despesas fixas diarias (cobradas no fim do dia)
       public static const ECONOMY_RENT_PER_LEVEL:Number = 6;         // aluguel diario por nivel de loja

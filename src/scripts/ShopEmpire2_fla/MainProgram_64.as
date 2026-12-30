@@ -1131,7 +1131,8 @@ package ShopEmpire2_fla
                "floorPos":_loc7_,
                "broken":_loc5_.boothBroken,
                "revenue":_loc5_.revenue,
-               "visitorVisit":_loc5_.visitorVisit
+               "visitorVisit":_loc5_.visitorVisit,
+                "priceModifier":_loc5_.priceModifier
             });
             _loc4_++;
          }
@@ -1616,6 +1617,10 @@ package ShopEmpire2_fla
                _loc6_.name = _loc4_.idName;
                _loc6_.revenue = _loc4_.revenue;
                _loc6_.visitorVisit = _loc4_.visitorVisit;
+                if(_loc4_.priceModifier != undefined && _loc4_.priceModifier != null)
+                {
+                   _loc6_.priceModifier = _loc4_.priceModifier;
+                }
                if(_loc4_.floorPos in countryData[_loc2_].gameplay.floorList)
                {
                   _loc6_.onFloor = countryData[_loc2_].gameplay.floorList[_loc4_.floorPos];

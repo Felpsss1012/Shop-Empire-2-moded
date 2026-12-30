@@ -483,3 +483,5 @@ Regras de execução que valem para todos os itens:
 - Balancear sempre que possível em `DefaultSetting.as` e nas listas `*List.as`; não espalhar números mágicos.
 - Todo campo novo de save precisa de valor padrão no carregamento.
 - Reutilizar sprites; o que faltar entra em `docs/SPRITES.md` com a mensagem `PRECISO DO SPRITE`.
+
+- 9.10 et.3 PENDENTE: UI (slider) para priceModifier por loja - o box do symbol nao tem campo; priceModifier ja e salvo/carregado (default 1 = preco normal) e a elasticidade ja age em getRealBoughtChance (2 - modifier, clamp 0.3-1.3).

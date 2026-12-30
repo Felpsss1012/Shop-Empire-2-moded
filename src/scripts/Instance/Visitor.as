@@ -2250,7 +2250,13 @@ package Instance
             _loc9_++;
          }
          var _loc10_:* = Math.max(DefaultSetting.BUY_COMPETITION_FLOOR,1 - DefaultSetting.DEMAND_COMPETITION_PENALTY * (_loc8_ - 1));
-         return param2 * _loc5_ * _loc10_;
+         var _loc12_:* = param1.priceModifier;
+         if(_loc12_ == undefined || _loc12_ == null)
+         {
+            _loc12_ = 1;
+         }
+         var _loc13_:* = Math.max(DefaultSetting.PRICE_ELASTICITY_MIN,Math.min(DefaultSetting.PRICE_ELASTICITY_MAX,2 - _loc12_));
+         return param2 * _loc5_ * _loc10_ * _loc13_;
       }
       
       internal function getPriceOf(param1:MovieClip) : Number
@@ -2262,7 +2268,12 @@ package Instance
          }
          var _loc3_:* = _world;
          var _loc4_:* = 1 + _loc3_.popularity / 150;
-         return Math.round(_loc2_ * _loc4_);
+         var _loc5_:* = param1.priceModifier;
+         if(_loc5_ == undefined || _loc5_ == null)
+         {
+            _loc5_ = 1;
+         }
+         return Math.round(_loc2_ * _loc4_ * _loc5_);
       }
       
       internal function checkOnTerrace() : void
